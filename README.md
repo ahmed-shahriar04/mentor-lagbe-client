@@ -5,7 +5,7 @@ A modern full-stack EdTech platform connecting qualified academic mentors with a
 ---
 
 ## 🌐 Live URLs & Demo Credentials
-- **Live Client URL:** [https://mentor-lagbe-naki.vercel.app](https://mentor-lagbe-naki.vercel.app) *(Deploy on Vercel)*
+- **Live Client URL:** [https://mentor-lagbe-naki.vercel.app](https://mentor-lagbe-naki.vercel.app)
 - **Live Server URL:** [https://mentorlagbe-server.vercel.app](https://mentorlagbe-server.vercel.app)
 
 ### 🔑 Test Credentials (for quick evaluation):
