@@ -22,6 +22,7 @@ import {
   faSignOutAlt,
   faBars,
   faTimes,
+  faComments,
 } from '@fortawesome/free-solid-svg-icons';
 
 export default function DashboardLayout({ children }) {
@@ -116,6 +117,7 @@ export default function DashboardLayout({ children }) {
   const studentLinks = [
     { name: 'Overview', href: '/dashboard/student', icon: faChartLine },
     { name: 'My Applications', href: '/dashboard/student/my-applications', icon: faClipboardList },
+    { name: 'Messages & Classes', href: '/dashboard/messages', icon: faComments },
     { name: 'Saved Tuitions', href: '/dashboard/student/saved-tuitions', icon: faBookmark },
     { name: 'Payment Receipts', href: '/dashboard/payments', icon: faCreditCard },
     { name: 'Update Profile', href: '/dashboard/profile', icon: faUser },
@@ -128,6 +130,7 @@ export default function DashboardLayout({ children }) {
     { name: 'Post a Tuition', href: '/dashboard/tutor/post-tuition', icon: faPlus },
     { name: 'My Created Tuitions', href: '/dashboard/tutor/my-tuitions', icon: faBook },
     { name: 'Manage Applicants', href: '/dashboard/tutor/applicants', icon: faUsers },
+    { name: 'Messages & Classes', href: '/dashboard/messages', icon: faComments },
     { name: 'Payment Receipts', href: '/dashboard/payments', icon: faCreditCard },
     { name: 'Update Profile', href: '/dashboard/profile', icon: faUser },
     { name: 'Upgrade to Pro', href: '/pricing', icon: faCrown },

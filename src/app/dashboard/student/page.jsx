@@ -28,6 +28,8 @@ export default function StudentOverviewPage() {
   });
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [recommendations, setRecommendations] = useState([]);
+  const [basedOn, setBasedOn] = useState([]);
 
   useEffect(() => {
     const auth = getStoredAuth();
@@ -35,7 +37,9 @@ export default function StudentOverviewPage() {
 
     async function load() {
       try {
-        const res = await api.getStudentStats();
+        const [res, suggested] = await Promise.all([api.getStudentStats(), api.getRecommendations()]);
+        setRecommendations(suggested?.data || []);
+        setBasedOn(suggested?.basedOn || []);
         if (res?.success && res?.data) {
           setStats(res.data);
           if (auth?.user && auth.user.plan !== res.data.currentPlan) {
@@ -150,6 +154,14 @@ export default function StudentOverviewPage() {
         {/* Ambient background decoration */}
         <div className="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
       </motion.div>
+
+      <motion.section variants={itemVariants} className="p-6 bg-white rounded-3xl border border-slate-200 shadow-sm">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div><h2 className="text-lg font-extrabold text-slate-900">Recommended for you</h2><p className="text-xs text-slate-500 mt-1">{basedOn.length ? `Based on subjects from your applications: ${basedOn.join(', ')}` : 'Explore the latest approved tuition batches.'}</p></div>
+          <Link href="/tuitions" className="text-xs font-bold text-blue-700 hover:underline">Browse all tuitions →</Link>
+        </div>
+        {recommendations.length ? <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">{recommendations.map((item) => <Link key={item._id} href={`/tuitions/${item._id}`} className="p-4 rounded-2xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/40 transition"><span className="text-[10px] uppercase font-bold text-blue-700">{item.subject}</span><h3 className="mt-1 font-bold text-sm text-slate-900">{item.title}</h3><p className="mt-1 text-xs text-slate-500">{item.classLevel} · {item.mode} · ৳{Number(item.monthlyFee || 0).toLocaleString()}/month</p><p className="mt-1 text-xs text-slate-500">{item.location}</p></Link>)}</div> : <p className="text-sm text-slate-500 py-4">No matching batches right now. Check back as new tutors post listings.</p>}
+      </motion.section>
 
       {/* 2. 4 Premium Metric Stat Cards (Staggered Animation) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

@@ -139,6 +139,10 @@ export const api = {
   updateApplicationStatus: (id, status) => fetchApi(`/applications/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
   getStudentStats: () => fetchApi('/applications/student/stats'),
   getTutorStats: () => fetchApi('/applications/tutor/stats'),
+  getApplicationMessages: (id) => fetchApi(`/applications/${id}/messages`),
+  sendApplicationMessage: (id, message) => fetchApi(`/applications/${id}/messages`, { method: 'POST', body: JSON.stringify({ message }) }),
+  scheduleApplicationClass: (id, schedule) => fetchApi(`/applications/${id}/schedule`, { method: 'PATCH', body: JSON.stringify(schedule) }),
+  getRecommendations: () => fetchApi('/applications/student/recommendations'),
 
   // Payments
   createCheckoutSession: (payload) =>
